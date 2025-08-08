@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Singular</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/@heroicons/react/24/outline/index.min.css" rel="stylesheet">
+  
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+  </style>
+</head>
+<body class="bg-white text-gray-800">
+
+  <!-- Navbar -->
+  <nav class="bg-white shadow fixed w-full top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+     <!-- Add Google Fonts link in your <head> if you want the font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&display=swap" rel="stylesheet">
+
+<div class="flex items-center gap-4 cursor-pointer select-none
+            hover:scale-105 hover:shadow-lg hover:shadow-blue-400/30 transition-transform duration-300 ease-in-out">
+  <img src="./images/logo.png" alt="Logo" 
+       class="h-12 w-12 object-contain rounded-full shadow-md shadow-blue-300/50" />
+  
+<span class="text-3xl font-bold text-black font-poppins tracking-wide relative">
+ Singular
+</span>
+</div>
+
+      <div class="hidden md:flex space-x-6 font-medium">
+        <a href="#hero" class="hover:text-blue-600">Home</a>
+        <a href="#products" class="hover:text-blue-600">Products</a>
+        <a href="#why" class="hover:text-blue-600">Why Us</a>
+        <a href="#contact" class="hover:text-blue-600">Contact</a>
+        <a href="#about" class="hover:text-blue-600">About Us</a>
+      </div>
+      <button id="menuBtn" class="md:hidden text-2xl">☰</button>
+    </div>
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden md:hidden px-4 pb-4 space-y-2">
+      <a href="#hero" class="block">Home</a>
+      <a href="#products" class="block">Products</a>
+      <a href="#why" class="block">Why Us</a>
+      <a href="#contact" class="block">Contact</a>
+      <a href="#about" class="block">About Us</a>
+    </div>
+  </nav>
+
+<!-- Hero with Background Video, Typing Effect & Scroll Cue -->
+<section id="hero" class="relative h-screen w-full overflow-hidden text-white">
+  <!-- Background Video -->
+  <video autoplay muted loop playsinline class="absolute top-0 left-0 w-full h-full object-cover z-[-1]">
+    <source src="./videos/hero-bg.mp4" type="video/mp4" />
+    Your browser does not support the video tag.
+  </video>
+
+  <!-- Overlay -->
+  <div class="absolute inset-0 bg-black/60 backdrop-blur-sm z-0"></div>
+
+  <!-- Content -->
+  <div class="relative z-10 flex flex-col justify-center items-center h-full px-6 text-center">
+    <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold leading-tight mb-4 drop-shadow-lg">
+      <span id="typedText" class="whitespace-nowrap"></span><span class="blinking-cursor">|</span>
+    </h1>
+    <p class="text-lg sm:text-xl mb-8 max-w-2xl text-gray-200">
+      Source electronics, fashion, homeware, industrial goods & more — fast, secure, and fully supported from China to Bangladesh.
+    </p>
+    <a href="#contact" class="inline-block bg-blue-600 hover:bg-blue-700 text-white font-semibold px-8 py-3 rounded shadow-lg transition transform hover:scale-105 duration-300">
+      Start Sourcing Now
+    </a>
+  </div>
+
+  <!-- Scroll Cue -->
+  <div class="absolute bottom-6 left-1/2 transform -translate-x-1/2 z-10 animate-bounce text-white text-2xl">
+    ↓
+  </div>
+</section>
+
+<!-- About Us Section -->
+<section id="about" class="py-20 bg-white text-gray-800">
+  <div class="max-w-5xl mx-auto px-6">
+    <h2 class="text-4xl font-bold text-blue-800 mb-6 text-center">About Singular</h2>
+    <p class="text-lg leading-relaxed text-gray-700 text-center max-w-3xl mx-auto">
+      At <strong>Singular</strong>, we specialize in sourcing and supplying high-quality products from China to businesses in Bangladesh. 
+      From electronics and industrial goods to fashion and homeware, we bridge the gap between global suppliers and local markets. 
+      Our mission is to simplify international trade by offering transparent pricing, verified quality, full logistics support, 
+      and dedicated Bangla-speaking assistance.
+    </p>
+    <div class="mt-8 text-center">
+      <a href="#contact" class="inline-block bg-blue-600 text-white font-medium px-6 py-3 rounded-lg hover:bg-blue-700 transition">
+        Contact Us to Learn More
+      </a>
+    </div>
+  </div>
+</section>
+
+
+
+<section class="products-section py-20 bg-gradient-to-br from-white via-blue-50 to-gray-100" id="products">
+  <div class="container mx-auto px-4">
+    <!-- Section Header -->
+    <div class="text-center mb-16" data-aos="fade-up">
+      <h2 class="text-4xl font-extrabold text-gray-900 mb-4 relative inline-block">
+        🌏 Products We Supply
+        <span class="absolute left-0 bottom-0 w-full h-1 bg-gradient-to-r from-blue-500 to-indigo-500 rounded-full animate-pulse"></span>
+      </h2>
+      <p class="text-gray-600 max-w-2xl mx-auto text-lg">
+        We supply a wide variety of high-demand industrial and consumer products from China to Bangladesh — serving traders, manufacturers, and retailers.
+      </p>
+    </div>
+
+    <!-- Products Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          <!-- Electronics Card -->
+          <div
+            class="relative group p-6 bg-white/40 backdrop-blur-lg rounded-3xl shadow-lg border border-gray-200 transition-transform duration-300 transform hover:-translate-y-2 hover:shadow-2xl overflow-hidden cursor-pointer"
+            data-aos="zoom-in"
+            data-aos-delay="100"
+            onclick="openModal('electronicsModal')"
+          >
+            <!-- Shine -->
+            <div
+              class="absolute -top-1/2 left-0 w-full h-full bg-gradient-to-tr from-blue-200 to-transparent opacity-0 group-hover:opacity-30 transition duration-500 rotate-12 pointer-events-none"
+            ></div>
+
+            <!-- Glow Border -->
+            <div
+              class="absolute inset-0 border-2 border-transparent group-hover:border-gradient-to-r group-hover:from-blue-400 group-hover:to-pink-500 rounded-3xl z-0 transition-all duration-500"
+            ></div>
+
+            <!-- Badge -->
+            <span
+              class="absolute top-3 right-3 z-10 bg-red-500 text-white text-xs font-semibold px-3 py-1 rounded-full animate-bounce"
+              >Hot</span
+            >
+
+            <!-- Icon -->
+            <div class="text-5xl mb-4 z-10 relative animate-pulse">🔌</div>
+
+            <!-- Title -->
+            <h3 class="text-xl font-bold text-gray-800 mb-3 z-10 relative">
+              Electronics & Electrical
+            </h3>
+
+            <!-- Preview List -->
+            <ul class="space-y-1 text-sm text-gray-700 z-10 relative">
+              <li>Mobile phones, laptops & accessories</li>
+              <li>TVs, ACs, refrigerators & appliances</li>
+            </ul>
+          </div>
+
+          <!-- You can add more cards here -->
+        </div>
+      </div>
+    </section>
+
+    <!-- MODAL -->
+    <div
+      id="electronicsModal"
+      class="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm hidden items-center justify-center"
+    >
+      <div class="bg-white p-8 rounded-xl w-[90%] max-w-xl shadow-2xl relative">
+        <!-- Close Button -->
+        <button
+          onclick="closeModal('electronicsModal')"
+          class="absolute top-3 right-3 text-gray-600 hover:text-red-500 text-xl font-bold"
+        >
+          ✕
+        </button>
+
+        <!-- Modal Content -->
+        <h2 class="text-2xl font-semibold mb-4 text-gray-800"> Electronics & Electrical</h2>
+        <ul class="list-disc pl-5 space-y-2 text-gray-700">
+          <li>Mobile phones, smartphones & accessories</li>
+          <li>Computer parts, laptops & peripherals</li>
+          <li>Telecommunication equipment</li>
+          <li>Smart home devices and security systems</li>
+          <li>TVs, ACs, refrigerators & appliances</li>
+          <li>LED lights, fans, and electrical components</li>
+        </ul>
+      </div>
+    </div>
+</section>
+
+
+
+
+  <!-- Why Choose Us -->
+  <section id="why" class="py-16 bg-blue-50">
+    <div class="max-w-6xl mx-auto px-4 text-center">
+      <h2 class="text-3xl font-bold text-blue-800 mb-10">Why Partner With Us?</h2>
+      <div class="grid md:grid-cols-2 gap-10 text-left">
+        <div class="space-y-4">
+          <h4 class="text-xl font-semibold"> Direct Chinese Factory Access</h4>
+          <p>We directly source products from manufacturers — no middlemen, better prices.</p>
+        </div>
+        <div class="space-y-4">
+          <h4 class="text-xl font-semibold">🚚 Full Logistics Handled</h4>
+          <p>Shipping, customs, and clearance — everything done by our team.</p>
+        </div>
+        <div class="space-y-4">
+          <h4 class="text-xl font-semibold">🛡️ Verified Quality</h4>
+          <p>All items are inspected and checked before shipment.</p>
+        </div>
+        <div class="space-y-4">
+          <h4 class="text-xl font-semibold">📞 Bangla-Speaking Support</h4>
+          <p>Need help? Talk to our support team in your language anytime.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<!-- Testimonials -->
+<section class="py-20 bg-gradient-to-b from-white to-blue-50" id="testimonials">
+  <div class="max-w-5xl mx-auto px-6 text-center">
+    <h2 class="text-4xl font-extrabold text-blue-800 mb-12" data-aos="fade-up">What Our Clients Say</h2>
+
+    <div class="grid gap-10 md:grid-cols-2">
+      <!-- Testimonial 1 -->
+      <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-2xl transition duration-300" data-aos="fade-right">
+        <div class="flex items-center gap-4 mb-4">
+          <img src="./images/mens.png" alt="Kuddus" class="w-12 h-12 rounded-full object-cover">
+          <div class="text-left">
+            <p class="font-semibold text-gray-800">Kuddus</p>
+            <p class="text-sm text-gray-500">Chattogram</p>
+          </div>
+        </div>
+        <p class="italic text-gray-700">“Singular helped us import LED lights at 30% less cost. Smooth experience, quick delivery!”</p>
+      </div>
+
+      <!-- Testimonial 2 -->
+      <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-2xl transition duration-300" data-aos="fade-left">
+        <div class="flex items-center gap-4 mb-4">
+          <img src="./images/womens.png" alt="Nusrat" class="w-12 h-12 rounded-full object-cover">
+          <div class="text-left">
+            <p class="font-semibold text-gray-800">Nusrat</p>
+            <p class="text-sm text-gray-500">Dhaka</p>
+          </div>
+        </div>
+        <p class="italic text-gray-700">“Their service is excellent. Even small orders from China were handled professionally.”</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+  <!-- Partner/Brand Slider -->
+  <section class="py-12 bg-gray-50">
+    <div class="max-w-6xl mx-auto px-4 text-center">
+      <h2 class="text-xl font-semibold text-blue-700 mb-6">Trusted By</h2>
+      <div id="brandSlider" class="flex gap-8 overflow-x-auto scrollbar-hide animate-slide">
+        <img src="./images/brand1.png" class="h-12" />
+        <img src="./images/brand2.png" class="h-12" />
+        <img src="./images/brand3.png" class="h-12" />
+        <img src="./images/brand4.png" class="h-12" />
+        <img src="./images/brand5.png" class="h-12" />
+      </div>
+    </div>
+  </section>
+
+<!-- Contact -->
+<section id="contact" class="py-20 bg-gradient-to-r from-blue-50 to-white">
+  <div class="max-w-3xl mx-auto px-6">
+    <h2 class="text-4xl font-bold text-blue-800 mb-10 text-center"> Request Your Product</h2>
+    
+    <div class="bg-white shadow-xl rounded-lg p-8 space-y-6">
+      <form id="contactForm" class="space-y-5">
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1" for="name">Your Name</label>
+          <input type="text" id="name" placeholder="e.g. Karim Uddin" class="w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-blue-400 focus:outline-none" required>
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1" for="email">Your Email</label>
+          <input type="email" id="email" placeholder="e.g. karim@example.com" class="w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-blue-400 focus:outline-none" required>
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1" for="message">Product Details</label>
+          <textarea id="message" rows="5" placeholder="What do you want to import from China?" class="w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-blue-400 focus:outline-none" required></textarea>
+        </div>
+
+        <button type="submit" class="w-full bg-blue-700 hover:bg-blue-800 transition text-white py-3 rounded-lg font-semibold text-lg">
+           Submit Inquiry
+        </button>
+
+        <!-- Success Message -->
+        <p id="successMessage" class="text-green-600 font-medium text-center hidden mt-4">
+           Thank you! We’ll get back to you shortly.
+        </p>
+      </form>
+    </div>
+  </div>
+</section>
+
+
+  <!-- Footer -->
+  <footer class="bg-gray-100 text-center py-6 mt-10">
+    <p class="text-sm text-gray-500">© 2025 Singular. All rights reserved.</p>
+  </footer>
+
+  <!-- JS -->
+  <script src="main.js"></script>
+</body>
+</html>
